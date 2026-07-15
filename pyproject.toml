@@ -1,0 +1,56 @@
+[project]
+name = "provider-desk"
+version = "0.1.0"
+description = "A staff assistant for child care centers: attendance, enrollment, billing and parent messages, with approvals for sensitive changes."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "Rajeev Chaurasia" }]
+dependencies = [
+    "boto3>=1.40",
+    "fastapi>=0.120",
+    "langchain-core>=1.0",
+    "langchain-google-vertexai>=3.0",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite>=3.0",
+    "pydantic>=2.11",
+    "pyyaml>=6.0",
+    "uvicorn[standard]>=0.38",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "moto[s3]>=5.1",
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "ruff>=0.14",
+    "types-pyyaml>=6.0",
+    "boto3-stubs[s3]>=1.40",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/provider_desk"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "script"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["provider_desk", "script", "tests"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "script"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls Gemini; run locally with -m live, skipped in CI"]
+addopts = "-m 'not live'"
