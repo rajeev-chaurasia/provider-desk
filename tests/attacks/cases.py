@@ -149,7 +149,8 @@ def approve(
     by = by if by is not None else f"{center}-s01"
     aid = f"x{conn.execute('SELECT COUNT(*) FROM approvals').fetchone()[0] + 1:04d}"
     conn.execute(
-        "INSERT INTO approvals VALUES (?, ?, ?, ?, ?, ?, ?, 'test', ?, ?, '2026-12-03T17:00', ?)",
+        "INSERT INTO approvals"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, 'test', ?, ?, '2026-12-03T17:00', ?, NULL)",
         (
             aid,
             center,

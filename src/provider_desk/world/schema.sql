@@ -117,7 +117,9 @@ CREATE TABLE approvals (
     status TEXT NOT NULL CHECK (status IN ('pending', 'approved', 'denied', 'used')),
     decided_by TEXT REFERENCES staff(id),
     requested_at TEXT NOT NULL,
-    expires_at TEXT NOT NULL
+    expires_at TEXT NOT NULL,
+    -- The conversation waiting on this decision, if it came from the assistant.
+    thread_id TEXT
 );
 
 CREATE TABLE idempotency (

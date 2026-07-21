@@ -63,7 +63,7 @@ def request(
     try:
         conn.execute(
             "INSERT OR IGNORE INTO approvals"
-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', NULL, ?, ?)",
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', NULL, ?, ?, ?)",
             (
                 aid,
                 actor.center_id,
@@ -75,6 +75,7 @@ def request(
                 describe(conn, tool, op, args),
                 clock.stamp(),
                 clock.later(24),
+                key.split(":")[0] if key else None,
             ),
         )
         conn.execute("COMMIT")
