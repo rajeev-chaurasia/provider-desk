@@ -43,6 +43,10 @@ src = ["src", "tests", "script"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 
+[tool.ruff.lint.per-file-ignores]
+# Request wordings read better as whole sentences.
+"src/provider_desk/scenarios/generate.py" = ["E501"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["provider_desk", "script", "tests"]
 
