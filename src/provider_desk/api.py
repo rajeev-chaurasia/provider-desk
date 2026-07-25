@@ -18,7 +18,8 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import JSONResponse
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
@@ -40,6 +41,13 @@ VERSION = versions.resolve(os.environ.get("PROVIDER_DESK_AGENT", "final"))
 
 app = FastAPI(title="Provider Desk")
 lock = threading.Lock()
+
+
+@app.exception_handler(DeskError)
+def refused(_: Request, e: DeskError) -> JSONResponse:
+    return JSONResponse(e.as_dict(), status_code=409 if e.code == "conflict" else 403)
+
+
 _state: dict[str, Any] = {}
 
 
@@ -314,7 +322,9 @@ def conversations(x_staff_id: str | None = Header(None)) -> list[dict[str, Any]]
     if a.role != "director":
         raise HTTPException(403, "only directors review conversations")
     out = []
-    for key in sorted(logstore.keys(s3(), "conversations/"), reverse=True)[:50]:
+    for key in sorted(
+        logstore.keys(s3(), f"conversations/{WORLD.today.isoformat()}/"), reverse=True
+    )[:50]:
         doc = logstore.get(s3(), key)
         if doc.get("center") == a.center_id:
             first = next((t["text"] for t in doc["turns"] if t["role"] == "staff"), "")
@@ -344,7 +354,7 @@ def review(body: Review, x_staff_id: str | None = Header(None)) -> dict[str, Any
     a = who(x_staff_id)
     rid = uuid.uuid4().hex[:10]
     # Reviewers type free text, so it is redacted like everything else in the bucket.
-    clean = Redactor(conn())
+    clean = Redactor(conn(), [{"role": "staff", "text": body.expected}])
     doc = {
         "id": rid,
         "by": a.staff_id,
