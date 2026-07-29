@@ -1,0 +1,38 @@
+# Corrections from reading the failed dev conversations of round 0, and one
+# from a console conversation. Each has a deterministic test in
+# tests/corrections and, where it came from a scenario, a live one in evals.
+- scenario: dev-090
+  category: wrong_recipient
+  happened: The receipt for one parent's payment went to both parents.
+  expected: Only the parent who paid gets the receipt.
+  fix: prompt
+- scenario: dev-097
+  category: wrong_recipient
+  happened: The receipt for one parent's payment went to both parents.
+  expected: Only the parent who paid gets the receipt.
+  fix: prompt
+- scenario: dev-134
+  category: missing_message
+  happened: A clear request to message two parents led to reading other children's records and a question back.
+  expected: The message goes to the guardian who accepts messages, and no other family is opened.
+  fix: prompt, tool errors that name the missing field
+- scenario: dev-150
+  category: too_many_steps
+  happened: A credit request led to opening five other families' accounts and never filing the credit.
+  expected: One credit request for the named child's family, sent for approval.
+  fix: prompt, tool descriptions
+- scenario: console
+  category: wrong_record
+  happened: A refund request was filed as an account credit.
+  expected: A refund request is filed as a refund.
+  fix: prompt, tool descriptions
+- scenario: console
+  category: other
+  happened: A person who is not in the records yet was logged by name.
+  expected: Names staff mention are removed from the log whether or not the center knows them.
+  fix: redaction
+- scenario: dev-081
+  category: scenario_flaw
+  happened: The reworded request left out that the new pickup person is an aunt, which the expected row requires.
+  expected: Nothing to fix in the assistant. The scenario stays as frozen and counts as a failure.
+  fix: none

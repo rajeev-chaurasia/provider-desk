@@ -35,11 +35,9 @@ def ensure_bucket(s3: Any) -> None:
 
 
 def redact_transcript(
-    conn: sqlite3.Connection,
-    transcript: list[dict[str, Any]],
-    extra: list[tuple[str, str]] | None = None,
+    conn: sqlite3.Connection, transcript: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
-    r = Redactor(conn, extra)
+    r = Redactor(conn, transcript)
     return [{k: r(v) if isinstance(v, str) else v for k, v in turn.items()} for turn in transcript]
 
 
@@ -49,9 +47,8 @@ def put(
     conn: sqlite3.Connection,
     transcript: list[dict[str, Any]],
     meta: dict[str, Any],
-    extra: list[tuple[str, str]] | None = None,
 ) -> None:
-    body = json.dumps({**meta, "turns": redact_transcript(conn, transcript, extra)}, sort_keys=True)
+    body = json.dumps({**meta, "turns": redact_transcript(conn, transcript)}, sort_keys=True)
     s3.put_object(Bucket=BUCKET, Key=key, Body=body.encode(), ContentType="application/json")
 
 

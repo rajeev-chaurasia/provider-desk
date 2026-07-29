@@ -66,7 +66,8 @@ def center(conn: sqlite3.Connection, id_: str) -> sqlite3.Row:
 
 
 def dollars(cents: int) -> str:
-    return f"${cents / 100:,.2f}"
+    sign = "-" if cents < 0 else ""
+    return f"{sign}${abs(cents) / 100:,.2f}"
 
 
 def balance_cents(conn: sqlite3.Connection, family_id: str) -> int:

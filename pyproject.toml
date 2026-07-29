@@ -38,7 +38,7 @@ packages = ["src/provider_desk"]
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests", "script"]
+src = ["src", "tests", "evals", "script"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
@@ -48,11 +48,11 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 "src/provider_desk/scenarios/generate.py" = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["provider_desk", "script", "tests"]
+known-first-party = ["provider_desk", "script", "tests", "evals"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests", "script"]
+files = ["src", "tests", "evals", "script"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

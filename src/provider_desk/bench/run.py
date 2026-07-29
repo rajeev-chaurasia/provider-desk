@@ -97,7 +97,6 @@ def play(
     waiting = check.pending(conn)
     verdict = check.judge(scenario["expected"], got, sent, waiting, check.leaks(conn, sent))
     key = f"conversations/{run}/{scenario['id']}.json"
-    extra = [(n, "NAME") for n in scenario["new_names"]]
     logstore.put(
         s3,
         key,
@@ -109,7 +108,6 @@ def play(
             "source": "bench",
             "center": scenario["actor"].split("-")[0],
         },
-        extra,
     )
     conn.close()
     return {

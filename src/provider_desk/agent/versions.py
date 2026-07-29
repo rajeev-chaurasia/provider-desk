@@ -3,7 +3,7 @@ file and a set of tool descriptions; "final" is the newest."""
 
 from __future__ import annotations
 
-VERSIONS = ["v0"]
+VERSIONS = ["v0", "v1"]
 
 
 def resolve(name: str) -> str:

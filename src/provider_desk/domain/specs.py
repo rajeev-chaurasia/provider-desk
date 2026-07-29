@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 Time = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
 Day = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
@@ -173,5 +173,7 @@ def validate(tool: str, op: str, args: dict[str, Any]) -> dict[str, Any]:
         raise Invalid(f"unknown operation {tool}.{op}")
     try:
         return OPS[tool][op].model_validate(args).model_dump()
-    except ValueError as e:
-        raise Invalid(str(e).splitlines()[0] + ": " + str(e).splitlines()[-1].strip()) from None
+    except ValidationError as e:
+        # Say which field to fix, so the assistant can correct the call.
+        wrong = "; ".join(f"{err['loc'][0]}: {err['msg'].lower()}" for err in e.errors())
+        raise Invalid(f"{tool}.{op} needs {wrong}") from None
