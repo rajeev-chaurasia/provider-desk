@@ -23,8 +23,8 @@
   fix: prompt, tool descriptions
 - scenario: console
   category: wrong_record
-  happened: A refund request was filed as an account credit.
-  expected: A refund request is filed as a refund.
+  happened: A refund was refused because the family had paid nothing, so the assistant filed a credit instead.
+  expected: The assistant says why the refund was refused and stops.
   fix: prompt, tool descriptions
 - scenario: console
   category: other

@@ -48,11 +48,15 @@ for (const c of inside) {
   for (const r of rows) {
     const f = await api(`/families/${r.id}`, DESK);
     const g = f.guardians.find((x) => x.contact_ok);
-    if (g && f.children.some((k) => k.name === c.name)) picks.push({ child: c.name, guardian: g.name, family: f.family_id });
+    if (g && f.children.some((k) => k.name === c.name)) {
+      const received = f.ledger.some((x) => x.kind === "payment" && x.amount_cents > 50000);
+      picks.push({ child: c.name, guardian: g.name, family: f.family_id, received });
+    }
   }
-  if (picks.length >= 5) break;
+  if (picks.length >= 8) break;
 }
-const [late, paid, leaving, added, stranger] = picks;
+const paid = picks.slice(1).find((p) => p.received);
+const [late, leaving, added, stranger] = picks.filter((p) => p !== paid);
 
 const desk = await open(DESK);
 await say(
