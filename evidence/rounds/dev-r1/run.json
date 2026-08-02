@@ -1,0 +1,21 @@
+{
+ "history": [
+  {
+   "at": "2026-12-10T07:13:51+00:00",
+   "git": "ee1d186a2ec7925eb95fd33377a42bb78874bcb8",
+   "already_done": 0,
+   "reason": ""
+  },
+  {
+   "at": "2026-12-10T07:22:59+00:00",
+   "git": "ee1d186a2ec7925eb95fd33377a42bb78874bcb8",
+   "already_done": 148,
+   "reason": "two conversations ended in network errors and were not scored"
+  }
+ ],
+ "set": "dev",
+ "agent": "v1",
+ "model": "gemini-3.8-flash",
+ "scenarios": 150,
+ "scenarios_sha256": "3f109638d0683fed3f161594e0d447fec31531d99931e64dbed22d74bf0ddbdb"
+}

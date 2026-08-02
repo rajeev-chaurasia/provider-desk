@@ -1,0 +1,20 @@
+{
+  "phase": "scenarios",
+  "scenarios": {
+    "kinds": 25,
+    "needs_approval": 98,
+    "reworded": 568,
+    "rewording_usd": 0.34,
+    "scenarios": 570,
+    "splits": {
+      "dev": 150,
+      "suite": 240,
+      "test": 180
+    },
+    "tiers": {
+      "hard": 143,
+      "multi": 199,
+      "single": 228
+    }
+  }
+}

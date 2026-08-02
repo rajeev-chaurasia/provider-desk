@@ -1,0 +1,33 @@
+{
+  "phase": "test-baseline",
+  "run": {
+    "agent": "v0",
+    "by_tier": {
+      "hard": [
+        45,
+        45
+      ],
+      "multi": [
+        61,
+        63
+      ],
+      "single": [
+        71,
+        72
+      ]
+    },
+    "calls": 768,
+    "completed": 177,
+    "completion": 0.9833,
+    "failures": {
+      "missing_message": 1,
+      "wrong_recipient": 2
+    },
+    "of": 180,
+    "reasons": [],
+    "scenarios": 180,
+    "set": "test",
+    "starts": 1,
+    "usd": 0.7501
+  }
+}

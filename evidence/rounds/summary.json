@@ -1,0 +1,68 @@
+{
+  "phase": "rounds",
+  "rounds": {
+    "dev-r0": {
+      "agent": "v0",
+      "by_tier": {
+        "hard": [
+          36,
+          38
+        ],
+        "multi": [
+          49,
+          52
+        ],
+        "single": [
+          60,
+          60
+        ]
+      },
+      "calls": 691,
+      "completed": 145,
+      "completion": 0.9667,
+      "failures": {
+        "missing_message": 1,
+        "too_many_steps": 1,
+        "wrong_recipient": 2,
+        "wrong_record": 1
+      },
+      "of": 150,
+      "reasons": [],
+      "scenarios": 150,
+      "set": "dev",
+      "starts": 1,
+      "usd": 0.7421
+    },
+    "dev-r1": {
+      "agent": "v1",
+      "by_tier": {
+        "hard": [
+          38,
+          38
+        ],
+        "multi": [
+          50,
+          51
+        ],
+        "single": [
+          60,
+          60
+        ]
+      },
+      "calls": 614,
+      "completed": 148,
+      "completion": 0.9933,
+      "failures": {
+        "wrong_record": 1
+      },
+      "of": 150,
+      "reasons": [
+        "two conversations ended in network errors and were not scored"
+      ],
+      "scenarios": 149,
+      "set": "dev",
+      "starts": 2,
+      "usd": 0.9178
+    }
+  }
+}
