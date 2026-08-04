@@ -100,7 +100,7 @@ def run_dir(d: str) -> dict[str, Any]:
         v = check.judge(
             s["expected"], r["diff"], r["outbox"], r["pending"], check.leaks(conn, r["outbox"])
         )
-        stuck = r["category"] == "too_many_steps"
+        stuck = r["category"] in ("too_many_steps", "crashed")
         if (v["completed"] and not stuck) != r["completed"] or v["checks"] != r["checks"]:
             raise ValueError(f"{d}/{r['id']}: the row does not follow from its database changes")
     done = [r for r in rows if r["completed"]]

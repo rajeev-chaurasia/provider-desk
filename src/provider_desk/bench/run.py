@@ -31,6 +31,7 @@ from langgraph.types import Command
 from provider_desk import llm, logstore
 from provider_desk.agent import graph, transcript, versions
 from provider_desk.domain import approvals, store
+from provider_desk.domain.errors import DeskError
 from provider_desk.scenarios import check, gold
 from provider_desk.world import seed
 from provider_desk.world.clock import WORLD
@@ -83,6 +84,9 @@ def converse(
                 g.invoke(Command(resume={"approved": yes}), cfg)
     except GraphRecursionError:
         error = "too_many_steps"
+    except DeskError:
+        # The assistant broke instead of answering: a failure, not a retry.
+        error = "crashed"
     return list(g.get_state(cfg).values.get("messages", [])), decisions, error
 
 
