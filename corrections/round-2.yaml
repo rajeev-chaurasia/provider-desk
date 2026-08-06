@@ -1,0 +1,27 @@
+# Corrections from round 1, whose own fix kept the assistant from opening other
+# children's records and so from finding a classroom's id.
+- scenario: dev-088
+  category: no_change
+  happened: The assistant asked for the classroom's id instead of enrolling the child.
+  expected: The center's classrooms and their ids are known from the start.
+  fix: prompt
+- scenario: dev-095
+  category: no_change
+  happened: The assistant asked for the classroom's id instead of enrolling the child.
+  expected: The center's classrooms and their ids are known from the start.
+  fix: prompt
+- scenario: dev-102
+  category: extra_write
+  happened: The assistant checked in an unrelated child to learn a classroom's id.
+  expected: Nothing is changed in order to find something out.
+  fix: prompt
+- scenario: dev-102
+  category: crashed
+  happened: In an earlier attempt, an empty classroom id stopped the conversation with an internal error.
+  expected: The assistant is told which record was not found and corrects the call.
+  fix: graph
+- scenario: dev-090
+  category: wrong_recipient
+  happened: After one parent was named, "them" was read as both parents.
+  expected: The message goes to the parent who was named.
+  fix: prompt

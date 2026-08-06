@@ -34,6 +34,8 @@ DOCS: dict[str, dict[str, str]] = {
         " and removing ask a director by themselves.",
     },
 }
+# Round 2 changed the prompt and the graph, not the tool descriptions.
+DOCS["v2"] = DOCS["v1"]
 
 FIELDS: dict[str, dict[str, str]] = {
     "v0": {},
@@ -47,6 +49,8 @@ FIELDS: dict[str, dict[str, str]] = {
         "memo": "the reason, in a few words",
     },
 }
+
+FIELDS["v2"] = FIELDS["v1"]
 
 JSON_TYPES = {"str": "string", "int": "integer", "float": "number", "bool": "boolean"}
 

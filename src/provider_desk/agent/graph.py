@@ -62,11 +62,15 @@ def system_prompt(conn: sqlite3.Connection, staff_id: str, version: str, clock: 
     center = store.center(conn, a.center_id)
     text = (PROMPTS / f"{version}.md").read_text()
     room = store.classroom(conn, a.classroom_id)["name"] if a.classroom_id else ""
+    rooms = conn.execute(
+        "SELECT name, id FROM classrooms WHERE center_id = ? ORDER BY id", (a.center_id,)
+    ).fetchall()
     return text.format(
         center=center["name"],
         staff=a.name,
         role=ROLE_NAMES[a.role],
         classroom=room,
+        rooms=", ".join(f"{r['name']} ({r['id']})" for r in rooms),
         weekday=clock.today.strftime("%A"),
         date=clock.today.isoformat(),
         time=clock.time,
@@ -118,7 +122,11 @@ def build(
             )
         except NeedsApproval:
             a = validate(tool, op, args)
-            req = approvals.request(conn, actor, tool, op, a, clock, key=key)
+            try:
+                req = approvals.request(conn, actor, tool, op, a, clock, key=key)
+            except DeskError as e:
+                # A record the request names does not exist; the model can fix the call.
+                return e.as_dict()
             decision = interrupt(
                 {
                     "approval_id": req["id"],

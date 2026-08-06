@@ -11,6 +11,12 @@
    "git": "ee1d186a2ec7925eb95fd33377a42bb78874bcb8",
    "already_done": 148,
    "reason": "discarded: two conversations crashed on an empty classroom id and had been left out instead of counted as failures"
+  },
+  {
+   "at": "2026-12-10T07:24:40+00:00",
+   "git": "22c730291201daf9d37560c7e6716a9833e629e1",
+   "already_done": 0,
+   "reason": "full rerun with crashes counted as failures"
   }
  ],
  "set": "dev",
