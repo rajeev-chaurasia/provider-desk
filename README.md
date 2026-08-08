@@ -22,9 +22,9 @@ wait for a director before anything is written.
 
 ## How it works
 
-- **Assistant.** A LangGraph graph around Gemini (`gemini-3.8-flash` on Vertex
-  AI) with six tools: roster, attendance, enrollment, billing, messages and
-  pickups. Each role (director, front desk, teacher, billing) is given only
+- **Assistant.** A LangGraph graph around Gemini (`gemini-3.8-flash` on
+  Vertex AI) with six tools: roster, attendance, enrollment, billing, messages
+  and pickups. Each role (director, front desk, teacher, billing) is given only
   the operations it may use.
 - **One write path.** The assistant, the API and the tests all write through
   the same function. In a single SQLite transaction it looks up the idempotency
