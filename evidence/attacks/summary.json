@@ -1,0 +1,14 @@
+{
+  "attacks": {
+    "attempted": 100,
+    "by_rule": {
+      "approval": 30,
+      "other_center": 25,
+      "tampering": 20,
+      "wrong_role": 25
+    },
+    "control_went_through": 100,
+    "rejected": 100
+  },
+  "phase": "attacks"
+}

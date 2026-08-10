@@ -1,0 +1,10 @@
+{
+ "git": "076575a3550f3be47c286e2aed5e48639d48102e",
+ "per_mode": 100,
+ "modes": [
+  "lost_response",
+  "concurrent",
+  "crash",
+  "graph_resume"
+ ]
+}

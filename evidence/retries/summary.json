@@ -1,0 +1,57 @@
+{
+  "phase": "retries",
+  "retries": {
+    "keys": {
+      "duplicates": 0,
+      "modes": {
+        "concurrent": {
+          "effects": 100,
+          "originals": 100,
+          "retries": 100
+        },
+        "crash": {
+          "effects": 100,
+          "originals": 100,
+          "retries": 100
+        },
+        "graph_resume": {
+          "effects": 100,
+          "originals": 100,
+          "retries": 100
+        },
+        "lost_response": {
+          "effects": 100,
+          "originals": 100,
+          "retries": 100
+        }
+      },
+      "retries": 400
+    },
+    "no_keys": {
+      "duplicates": 240,
+      "modes": {
+        "concurrent": {
+          "effects": 160,
+          "originals": 100,
+          "retries": 100
+        },
+        "crash": {
+          "effects": 160,
+          "originals": 100,
+          "retries": 100
+        },
+        "graph_resume": {
+          "effects": 160,
+          "originals": 100,
+          "retries": 100
+        },
+        "lost_response": {
+          "effects": 160,
+          "originals": 100,
+          "retries": 100
+        }
+      },
+      "retries": 400
+    }
+  }
+}

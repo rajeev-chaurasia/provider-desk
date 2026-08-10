@@ -41,28 +41,61 @@
           38
         ],
         "multi": [
-          50,
-          51
+          47,
+          52
         ],
         "single": [
           60,
           60
         ]
       },
-      "calls": 614,
-      "completed": 148,
+      "calls": 1199,
+      "completed": 145,
+      "completion": 0.9667,
+      "failures": {
+        "extra_write": 1,
+        "no_change": 2,
+        "wrong_recipient": 1,
+        "wrong_record": 1
+      },
+      "of": 150,
+      "reasons": [
+        "discarded: two conversations crashed on an empty classroom id and had been left out instead of counted as failures",
+        "full rerun with crashes counted as failures"
+      ],
+      "scenarios": 150,
+      "set": "dev",
+      "starts": 3,
+      "usd": 1.8188
+    },
+    "dev-r2": {
+      "agent": "v2",
+      "by_tier": {
+        "hard": [
+          38,
+          38
+        ],
+        "multi": [
+          51,
+          52
+        ],
+        "single": [
+          60,
+          60
+        ]
+      },
+      "calls": 549,
+      "completed": 149,
       "completion": 0.9933,
       "failures": {
         "wrong_record": 1
       },
       "of": 150,
-      "reasons": [
-        "two conversations ended in network errors and were not scored"
-      ],
-      "scenarios": 149,
+      "reasons": [],
+      "scenarios": 150,
       "set": "dev",
-      "starts": 2,
-      "usd": 0.9178
+      "starts": 1,
+      "usd": 0.6165
     }
   }
 }
