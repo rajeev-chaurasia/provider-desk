@@ -32,7 +32,7 @@ function Redacted({ text }: { text: string }) {
       {friendly(text.replace(/\*\*/g, "")).split(/(\[[A-Z]+_\d+\])/g).map((p, i) => {
         const m = /^\[([A-Z]+)_(\d+)\]$/.exec(p);
         return m ? (
-          <span key={i} className="mx-0.5 rounded-md bg-stone-200/80 px-1.5 py-0.5 text-[0.85em] font-medium text-stone-600">
+          <span key={i} className="mx-0.5 whitespace-nowrap rounded-md bg-stone-200/80 px-1.5 py-0.5 text-[0.85em] font-medium text-stone-600">
             {KINDS[m[1]] ?? "Hidden"} {m[2]}
           </span>
         ) : (

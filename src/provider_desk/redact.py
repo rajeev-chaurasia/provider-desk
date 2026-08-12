@@ -20,7 +20,10 @@ PHONE = re.compile(r"\(?\b\d{3}\)?[ .-]?\d{3}[ .-]\d{4}\b")
 EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.]+\b")
 DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday"
 MONTHS = "January February March April May June July August September October November December"
-OPENERS = "Please Can Could Hey Hi Hello Thanks Got Just Log Add Check Refund Credit Text Tell"
+OPENERS = (
+    "Please Can Could Hey Hi Hello Thanks Got Just Log Add Check Refund Credit Text Tell"
+    " Withdraw Enroll Remove Record Mark Send Message Sign Move Switch Give Take Charge Let"
+)
 NOT_NAMES = set(f"{DAYS} {MONTHS} {OPENERS}".split())
 CARD = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 

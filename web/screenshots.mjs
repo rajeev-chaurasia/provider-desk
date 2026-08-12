@@ -26,7 +26,7 @@ async function open(staff, query = "") {
 }
 
 async function shot(page, name) {
-  await page.waitForFunction(() => !document.querySelector(".animate-pulse"), null, { timeout: 120_000 });
+  await page.waitForFunction(() => !document.querySelector(".animate-pulse"), null, { timeout: 300_000 });
   await page.waitForTimeout(700);
   await page.screenshot({ path: `${OUT}/${name}.png` });
   console.log(`${name}.png`);
@@ -36,7 +36,7 @@ async function say(page, text) {
   await page.getByLabel("Message").fill(text);
   await page.getByLabel("Send").click();
   await page.getByLabel("Working on it").waitFor();
-  await page.getByLabel("Working on it").waitFor({ state: "detached", timeout: 120_000 });
+  await page.getByLabel("Working on it").waitFor({ state: "detached", timeout: 300_000 });
 }
 
 // Children who are in today and have a parent who accepts messages.

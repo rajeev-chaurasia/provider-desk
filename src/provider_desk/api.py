@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import sqlite3
 import threading
 import uuid
@@ -41,6 +40,8 @@ VERSION = versions.resolve(os.environ.get("PROVIDER_DESK_AGENT", "final"))
 
 app = FastAPI(title="Provider Desk")
 lock = threading.Lock()
+setup = threading.Lock()
+local = threading.local()
 
 
 @app.exception_handler(DeskError)
@@ -52,17 +53,21 @@ _state: dict[str, Any] = {}
 
 
 def conn() -> sqlite3.Connection:
-    if "conn" not in _state:
-        VAR.mkdir(exist_ok=True)
-        if not DB.exists():
-            seed.build(VAR / "seed.db")
-            shutil.copy(VAR / "seed.db", DB)
-        _state["conn"] = store.connect(DB)
-        cp = sqlite3.connect(VAR / "checkpoints.db", check_same_thread=False)
-        _state["saver"] = SqliteSaver(cp)
-        _state["meter"] = Meter(cap_usd=float(os.environ.get("PROVIDER_DESK_CAP", "5")))
-        _state["model"] = graph.gemini(_state["meter"])
-    c: sqlite3.Connection = _state["conn"]
+    """One connection per worker thread: SQLite connections cannot be shared
+    by requests that overlap."""
+    with setup:
+        if "saver" not in _state:
+            VAR.mkdir(parents=True, exist_ok=True)
+            if not DB.exists():
+                seed.build(DB)
+            cp = sqlite3.connect(VAR / "checkpoints.db", check_same_thread=False)
+            _state["saver"] = SqliteSaver(cp)
+            meter = Meter(cap_usd=float(os.environ.get("PROVIDER_DESK_CAP", "5")))
+            if "model" not in _state:
+                _state["model"] = graph.gemini(meter)
+    if not hasattr(local, "conn"):
+        local.conn = store.connect(DB)
+    c: sqlite3.Connection = local.conn
     return c
 
 

@@ -63,3 +63,10 @@ def test_people_the_center_does_not_know_are_redacted(conn: sqlite3.Connection) 
     for hidden in ("Derek", "Vance", "Priscilla", "Monroe", "Juniper", "Hale", "2025-03-22"):
         assert hidden not in out
     assert "Friday" in out
+
+
+def test_the_verb_before_a_name_survives_redaction(conn: sqlite3.Connection) -> None:
+    name = conn.execute("SELECT first_name || ' ' || last_name FROM children").fetchone()[0]
+    said = [{"role": "staff", "text": f"Withdraw {name}, last day is December 18."}]
+    out = redact_transcript(conn, said)[0]["text"]
+    assert out == "Withdraw [CHILD_1], last day is December 18."

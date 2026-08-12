@@ -11,8 +11,8 @@ import threading
 from dataclasses import dataclass, field
 from typing import Any
 
-PROJECT = os.environ.get("PROVIDER_DESK_PROJECT", "medi-agent-490106")
-# Chat models answer only at the global location in this project.
+# Unset, the project of the signed-in Google Cloud credentials is used.
+PROJECT = os.environ.get("PROVIDER_DESK_PROJECT")
 LOCATION = "global"
 CHAT_MODEL = "gemini-3.8-flash"
 # USD per million tokens, Gemini 3.8 Flash standard tier through 2026-12-31.

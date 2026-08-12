@@ -71,10 +71,7 @@ def notes(s: dict[str, Any]) -> list[str]:
         out.append(f"Dev set by round, where corrections were made: {steps}.")
     if "scenarios" in s:
         b = s["scenarios"]["scenarios"]
-        out.append(
-            f"All {b['scenarios']} scripted paths complete when replayed without a model, so a"
-            f" failed request is the assistant's and not the checker's."
-        )
+        out.append(f"All {b['scenarios']} scripted paths complete when replayed without a model.")
     if "leakscan" in s:
         x = s["leakscan"]["leakscan"]
         out.append(
@@ -89,7 +86,7 @@ def notes(s: dict[str, Any]) -> list[str]:
     if runs:
         usd = sum(r["usd"] for r in runs) + s["scenarios"]["scenarios"]["rewording_usd"]
         out.append(
-            f"Every run together made {sum(r['calls'] for r in runs):,} Gemini calls"
+            f"The runs above made {sum(r['calls'] for r in runs):,} Gemini calls"
             f" and cost ${usd:.2f}."
         )
     return out
