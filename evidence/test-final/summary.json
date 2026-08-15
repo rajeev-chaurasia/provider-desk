@@ -1,0 +1,30 @@
+{
+  "phase": "test-final",
+  "run": {
+    "agent": "v2",
+    "by_tier": {
+      "hard": [
+        45,
+        45
+      ],
+      "multi": [
+        63,
+        63
+      ],
+      "single": [
+        72,
+        72
+      ]
+    },
+    "calls": 664,
+    "completed": 180,
+    "completion": 1.0,
+    "failures": {},
+    "of": 180,
+    "reasons": [],
+    "scenarios": 180,
+    "set": "test",
+    "starts": 1,
+    "usd": 0.795
+  }
+}

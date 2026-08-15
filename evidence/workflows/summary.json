@@ -1,0 +1,32 @@
+{
+  "phase": "workflows",
+  "run": {
+    "agent": "v2",
+    "by_tier": {
+      "hard": [
+        60,
+        60
+      ],
+      "multi": [
+        83,
+        84
+      ],
+      "single": [
+        96,
+        96
+      ]
+    },
+    "calls": 867,
+    "completed": 239,
+    "completion": 0.9958,
+    "failures": {
+      "no_change": 1
+    },
+    "of": 240,
+    "reasons": [],
+    "scenarios": 240,
+    "set": "suite",
+    "starts": 1,
+    "usd": 1.0147
+  }
+}

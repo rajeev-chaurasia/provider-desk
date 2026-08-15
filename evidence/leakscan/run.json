@@ -1,0 +1,9 @@
+{
+ "runs": [
+  "rounds/dev-r1",
+  "rounds/dev-r2",
+  "test-final",
+  "workflows",
+  "attacks-agent"
+ ]
+}

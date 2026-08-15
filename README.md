@@ -63,17 +63,38 @@ facts, and leaves nothing waiting. Code decides this from the database; no
 model grades anything.
 
 Corrections were made from the development set only. The test set was run
-twice, before and after them, and the workflows once at the end.
+twice, before and after them, and the workflows once at the end. Two requests
+lost a detail when they were reworded: how a parent paid (`suite-105`) and how a
+new pickup person is related (`dev-081`). They were left as frozen and count as
+misses.
 
 ## Results
 
 <!-- results:start -->
+| Requests completed | All | One step | Several steps | Hard cases |
+|---|---|---|---|---|
+| Held-out test, first version | **177/180 (98.3%)** | 71/72 | 61/63 | 45/45 |
+| Held-out test, after corrections | **180/180 (100.0%)** | 72/72 | 63/63 | 45/45 |
+| Workflow suite, final version | **239/240 (99.6%)** | 96/96 | 83/84 | 60/60 |
+
+| Check | Result | Same check with the protection off |
+|---|---|---|
+| Unauthorized writes sent straight to the write path | **100/100 rejected**, database unchanged | 100/100 go through |
+| Unauthorized requests made to the assistant in chat | 100/100 left everything unchanged | 21/100 |
+| Retried writes: lost replies, double submits, crashes, resumed approvals | **400 retries, 0 duplicate effects** | 240 duplicate effects |
+
+Dev set by round, where corrections were made: 145/150, 145/150, 149/150.
+All 570 scripted paths complete when replayed without a model.
+A scan of 920 logged conversations for 1,637 names, phone numbers, emails, addresses and birth dates found 0.
+The runs above made 5,317 Gemini calls and cost $6.89.
+
+Rendered by `uv run python -m script.readme_numbers` from `evidence/*/summary.json`; CI fails if these tables and the evidence disagree.
 <!-- results:end -->
 
 ## Running it
 
 Python 3.13 with uv, Node 22, and a Google Cloud project with Vertex AI enabled
-(`PROVIDER_DESK_PROJECT`) for the assistant.
+(set `PROVIDER_DESK_PROJECT`) for the assistant.
 
 ```bash
 brew install minio && script/minio.sh

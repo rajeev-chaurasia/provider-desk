@@ -1,0 +1,15 @@
+{
+ "history": [
+  {
+   "at": "2026-12-10T07:53:48+00:00",
+   "git": "fabc2c239204fd4650f76132bbcda59d3b56a4e7",
+   "already_done": 0,
+   "reason": ""
+  }
+ ],
+ "set": "suite",
+ "agent": "v2",
+ "model": "gemini-3.8-flash",
+ "scenarios": 240,
+ "scenarios_sha256": "3f109638d0683fed3f161594e0d447fec31531d99931e64dbed22d74bf0ddbdb"
+}

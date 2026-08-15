@@ -1,0 +1,10 @@
+{
+  "leakscan": {
+    "details_searched": 1637,
+    "leaks": 0,
+    "objects": 920,
+    "placeholders": 7478,
+    "turns": 6770
+  },
+  "phase": "leakscan"
+}
